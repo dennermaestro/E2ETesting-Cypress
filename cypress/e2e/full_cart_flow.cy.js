@@ -2,6 +2,7 @@ import signupPage from '../pages/signupPage';
 import productPage from '../pages/productPage';
 import { faker } from '@faker-js/faker';
 import headerPage from '../pages/logoutPage';
+import { createProducts, removeProducts, uniqueProductName } from '../support/serverest';
 
 describe('Cenário 3 - Adicionar produto, limpar a lista e adicionar um novo produto ao carrinho', () => {
   const user = {
@@ -10,8 +11,11 @@ describe('Cenário 3 - Adicionar produto, limpar a lista e adicionar um novo pro
     password: faker.internet.password()
   };
 
-  const firstProduct = 'Camera Leica';
-  const secondProduct = 'Electronic Ceramic Soap';
+  const firstProduct = uniqueProductName();
+  const secondProduct = uniqueProductName();
+
+  before(() => createProducts([firstProduct, secondProduct]));
+  after(() => removeProducts());
 
   it('Deve limpar carrinho e adicionar novo produto com validação completa', () => {
     // 1. Cadastro

@@ -2,6 +2,7 @@ import signupPage from '../pages/signupPage';
 import productPage from '../pages/productPage';
 import { faker } from '@faker-js/faker';
 import headerPage from '../pages/logoutPage';
+import { createProducts, removeProducts, uniqueProductName } from '../support/serverest';
 
 describe('Cenário 2 - Cadastro, adicionar produto, buscar o produto e validação no carrinho', () => {
   const user = {
@@ -10,7 +11,10 @@ describe('Cenário 2 - Cadastro, adicionar produto, buscar o produto e validaç�
     password: faker.internet.password()
   };
 
-  const productName = 'Camera Leica';
+  const productName = uniqueProductName();
+
+  before(() => createProducts([productName]));
+  after(() => removeProducts());
 
   it('Deve buscar produto, adicionar ao carrinho e validar presença', () => {
     // 1. Cadastrar novo usuário
@@ -18,7 +22,7 @@ describe('Cenário 2 - Cadastro, adicionar produto, buscar o produto e validaç�
     signupPage.fillForm(user.name, user.email, user.password);
     signupPage.submit(); // redireciona automaticamente para produtos
 
-    // 2. Buscar produto Camera Leica
+    // 2. Buscar o produto criado
     productPage.searchProduct(productName);
 
     // 3. Adicionar produto à lista e depois ao carrinho
