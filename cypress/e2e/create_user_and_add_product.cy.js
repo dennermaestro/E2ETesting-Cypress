@@ -2,6 +2,7 @@ import signupPage from '../pages/signupPage';
 import productPage from '../pages/productPage';
 import { faker } from '@faker-js/faker';
 import headerPage from '../pages/logoutPage';
+import { createProducts, removeProducts, uniqueProductName } from '../support/serverest';
 
 describe('Cenário 1 - Criar login e adicionar produto ao carrinho', () => {
   const user = {
@@ -10,7 +11,10 @@ describe('Cenário 1 - Criar login e adicionar produto ao carrinho', () => {
     password: faker.internet.password()
   };
 
-  const productName = 'Logitech MX Vertical';
+  const productName = uniqueProductName();
+
+  before(() => createProducts([productName]));
+  after(() => removeProducts());
 
   it('Deve criar usuário, buscar produto, adicionar ao carrinho e validar', () => {
     // Cadastro do usuário
